@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduManage | Students</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">🎓 EduManage</h2>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="index.html">📊 Dashboard</a>
+                <a href="students.html" class="active">👨‍🎓 Students</a>
+                <a href="#">📚 Courses</a>
+                <a href="#">📅 Attendance</a>
+                <a href="#">⚙️ Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Admin Panel</p>
+                <small>Student Management</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h2>Students</h2>
+                    <p>Manage all registered students</p>
+                </div>
+
+                <div class="admin">
+                    <span>🔔</span>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- STUDENT STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <span>👨‍🎓</span>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <small>All registered students</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>✅</span>
+                    <p>Active Students</p>
+                    <h2 id="activeStudents">0</h2>
+                    <small>Currently enrolled</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>📚</span>
+                    <p>Courses</p>
+                    <h2>12</h2>
+                    <small>Available courses</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>⏳</span>
+                    <p>Pending</p>
+                    <h2 id="pendingStudents">0</h2>
+                    <small>Pending registration</small>
+                </div>
+
+            </section>
+
+
+            <!-- STUDENTS SECTION -->
+            <section class="recent-students">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>All Students</h2>
+                        <p>View and manage your students</p>
+                    </div>
+
+                    <button class="add-btn" id="addStudentBtn">
+                        + Add New Student
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH -->
+                <div class="student-tools">
+
+                    <input
+                        type="search"
+                        id="searchStudent"
+                        placeholder="🔍 Search students..."
+                    >
+
+                    <select id="filterStatus">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                </div>
+
+
+                <!-- STUDENTS TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable">
+
+                            <tr>
+                                <td colspan="6">
+                                    No students registered yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADD STUDENT MODAL -->
+            <div class="modal" id="studentModal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h2 id="modalTitle">Add New Student</h2>
+
+                        <button id="closeModal">&times;</button>
+
+                    </div>
+
+                    <form id="studentForm">
+
+                        <input type="hidden" id="studentId">
+
+                        <label for="studentName">Full Name</label>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter student name"
+                            required
+                        >
+
+                        <label for="studentEmail">Email Address</label>
+                        <input
+                            type="email"
+                            id="studentEmail"
+                            placeholder="Enter email address"
+                            required
+                        >
+
+                        <label for="studentCourse">Course</label>
+                        <select id="studentCourse" required>
+                            <option value="">Select Course</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Graphic Design">Graphic Design</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Networking">Networking</option>
+                            <option value="Database Management">Database Management</option>
+                        </select>
+
+                        <label for="studentStatus">Status</label>
+                        <select id="studentStatus">
+                            <option value="Active">Active</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+
+                        <div class="modal-actions">
+
+                            <button type="button" id="cancelBtn">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="save-btn">
+                                Save Student
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="students.js"></script>
+
+</body>
+</html>
