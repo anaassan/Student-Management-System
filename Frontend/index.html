@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="logo">🎓 EduManage</h2>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="index.html" class="active">📊 Dashboard</a>
+                <a href="students.html">👨‍🎓 Students</a>
+                <a href="#">📚 Courses</a>
+                <a href="#">📅 Attendance</a>
+                <a href="#">⚙️ Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Admin Panel</p>
+                <small>Student Management</small>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back, Admin!</p>
+                </div>
+
+                <div class="admin">
+                    <span>🔔</span>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <span>👨‍🎓</span>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                    <small>Registered students</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>📚</span>
+                    <p>Total Courses</p>
+                    <h2>12</h2>
+                    <small>Available courses</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>📅</span>
+                    <p>Attendance</p>
+                    <h2>85%</h2>
+                    <small>Overall attendance</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>⭐</span>
+                    <p>Active Students</p>
+                    <h2>0</h2>
+                    <small>Currently enrolled</small>
+                </div>
+
+            </section>
+
+            <!-- RECENT STUDENTS -->
+            <section class="recent-students">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Recent Students</h2>
+                        <p>Recently registered students</p>
+                    </div>
+
+                    <a href="students.html" class="view-btn">
+                        View All
+                    </a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTable">
+                            <tr>
+                                <td colspan="4">No students registered yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
