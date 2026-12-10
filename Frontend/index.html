@@ -1,43 +1,54 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduManage | Dashboard</title>
+
+    <title>Anan Schools | Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="dashboard">
 
         <!-- SIDEBAR -->
         <aside class="sidebar">
-            <h2 class="logo">🎓 EduManage</h2>
 
-            <p class="menu-title">MENU</p>
+            <div class="logo">
+                <img src="images/logo.png" alt="Anan Schools Logo">
+                <span>Anan Schools</span>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
 
             <nav>
-                <a href="index.html" class="active">📊 Dashboard</a>
+                <a href="index.html" class="active">🏠 Dashboard</a>
                 <a href="students.html">👨‍🎓 Students</a>
-                <a href="#">📚 Courses</a>
-                <a href="#">📅 Attendance</a>
+                <a href="courses.html">📚 Courses</a>
+                <a href="attendance.html">📅 Attendance</a>
+                <a href="#">📊 Reports</a>
                 <a href="#">⚙️ Settings</a>
             </nav>
 
             <div class="sidebar-bottom">
                 <p>Admin Panel</p>
-                <small>Student Management</small>
+                <small>Anan Schools Management</small>
             </div>
+
         </aside>
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
 
             <header class="topbar">
+
                 <div>
                     <h2>Dashboard</h2>
-                    <p>Welcome back, Admin!</p>
+                    <p>Welcome to Anan Schools</p>
                 </div>
 
                 <div class="admin">
@@ -47,6 +58,7 @@
                         <small>Administrator</small>
                     </div>
                 </div>
+
             </header>
 
             <!-- STATISTICS -->
@@ -82,10 +94,37 @@
 
             </section>
 
+            <!-- WELCOME BANNER -->
+            <section class="welcome-banner">
+
+                <div class="welcome-text">
+                    <p class="welcome-label">WELCOME TO</p>
+
+                    <h1>
+                        Anan <span>Schools</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Learn • Grow • Achieve
+                    </p>
+
+                    <a href="students.html" class="explore-btn">
+                        Explore Students →
+                    </a>
+                </div>
+
+                <div class="welcome-icon">
+                    🎓
+                    <div>📚</div>
+                </div>
+
+            </section>
+
             <!-- RECENT STUDENTS -->
             <section class="recent-students">
 
                 <div class="section-header">
+
                     <div>
                         <h2>Recent Students</h2>
                         <p>Recently registered students</p>
@@ -94,9 +133,11 @@
                     <a href="students.html" class="view-btn">
                         View All
                     </a>
+
                 </div>
 
                 <div class="table-container">
+
                     <table>
                         <thead>
                             <tr>
@@ -109,17 +150,22 @@
 
                         <tbody id="studentTable">
                             <tr>
-                                <td colspan="4">No students registered yet.</td>
+                                <td colspan="4">
+                                    No students registered yet.
+                                </td>
                             </tr>
                         </tbody>
                     </table>
+
                 </div>
 
             </section>
 
         </main>
+
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>

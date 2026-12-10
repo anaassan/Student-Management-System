@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anan Schools | Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">🎓 Anan Schools</h2>
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="index.html">📊 Dashboard</a>
+            <a href="students.html">👨‍🎓 Students</a>
+            <a href="courses.html">📚 Courses</a>
+            <a href="attendance.html" class="active">📅 Attendance</a>
+            <a href="#">⚙️ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Admin Panel</p>
+            <small>Student Management</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Attendance Management</h2>
+                <p>Manage student attendance records</p>
+            </div>
+
+            <div class="admin">
+                <span>🔔</span>
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>👨‍🎓</span>
+                <p>Total Students</p>
+                <h2 id="attendanceTotalStudents">0</h2>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <span>✅</span>
+                <p>Present</p>
+                <h2 id="presentCount">0</h2>
+                <small>Students present</small>
+            </div>
+
+            <div class="stat-card">
+                <span>❌</span>
+                <p>Absent</p>
+                <h2 id="absentCount">0</h2>
+                <small>Students absent</small>
+            </div>
+
+            <div class="stat-card">
+                <span>⏰</span>
+                <p>Late</p>
+                <h2 id="lateCount">0</h2>
+                <small>Students late</small>
+            </div>
+
+        </section>
+
+        <!-- ATTENDANCE TABLE -->
+        <section class="recent-students">
+
+            <div class="section-header">
+                <div>
+                    <h2>Student Attendance</h2>
+                    <p>Manage daily student attendance</p>
+                </div>
+            </div>
+
+            <div class="student-tools">
+
+                <input type="date" id="attendanceDate">
+
+                <input
+                    type="search"
+                    id="searchAttendance"
+                    placeholder="🔍 Search students..."
+                >
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Attendance Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTable">
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button id="saveAttendanceBtn" class="add-btn">
+                    Save Attendance
+                </button>
+            </div>
+
+            <p id="attendanceMessage"></p>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="attendance.js"></script>
+
+</body>
+</html>

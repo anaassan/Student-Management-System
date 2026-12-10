@@ -1,8 +1,16 @@
 
+/* =========================
+   GLOBAL STYLES
+========================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -16,33 +24,55 @@ body {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* =========================
+   SIDEBAR
+========================= */
 
 .sidebar {
     width: 250px;
+    min-width: 250px;
     background: #0B1F3A;
     color: white;
-    padding: 30px 20px;
+    padding: 28px 18px;
     display: flex;
     flex-direction: column;
 }
 
 .logo {
-    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 45px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+.logo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 3px;
+}
+
+.logo span {
     color: #D4AF37;
 }
 
 .menu-title {
     color: #AAB7C8;
-    font-size: 12px;
-    margin-bottom: 15px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
 }
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .sidebar nav a {
@@ -50,6 +80,7 @@ body {
     text-decoration: none;
     padding: 14px;
     border-radius: 8px;
+    font-size: 14px;
     transition: 0.3s;
 }
 
@@ -57,6 +88,7 @@ body {
 .sidebar nav a.active {
     background: #D4AF37;
     color: #0B1F3A;
+    font-weight: bold;
 }
 
 .sidebar-bottom {
@@ -65,17 +97,29 @@ body {
     padding-top: 20px;
 }
 
-.sidebar-bottom small {
-    color: #AAB7C8;
+.sidebar-bottom p {
+    font-weight: bold;
+    margin-bottom: 6px;
 }
 
-/* MAIN CONTENT */
+.sidebar-bottom small {
+    color: #AAB7C8;
+    font-size: 12px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
 
 .main-content {
     flex: 1;
-    padding: 35px;
     min-width: 0;
+    padding: 35px;
 }
+
+/* =========================
+   TOPBAR
+========================= */
 
 .topbar {
     display: flex;
@@ -104,27 +148,40 @@ body {
     font-size: 23px;
 }
 
+.admin strong {
+    color: #0B1F3A;
+}
+
 .admin small {
     display: block;
     color: #718096;
     margin-top: 5px;
 }
 
-/* STATISTICS */
+/* =========================
+   STATISTICS
+========================= */
 
-.stats {
+.stats,
+.stats-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 35px;
 }
 
 .stat-card {
     background: #FFFFFF;
-    padding: 25px;
+    padding: 24px;
     border-radius: 12px;
     border: 1px solid #E4E9F0;
-    box-shadow: 0 3px 12px rgba(11,31,58,0.05);
+    box-shadow: 0 4px 15px rgba(11, 31, 58, 0.05);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.10);
 }
 
 .stat-card span {
@@ -133,7 +190,8 @@ body {
 
 .stat-card p {
     color: #718096;
-    margin-top: 18px;
+    margin-top: 16px;
+    font-size: 14px;
 }
 
 .stat-card h2 {
@@ -146,13 +204,93 @@ body {
     color: #94A3B8;
 }
 
-/* RECENT STUDENTS */
+/* =========================
+   WELCOME BANNER
+========================= */
 
-.recent-students {
+.welcome-banner {
+    background: linear-gradient(120deg, #0B1F3A, #142D4E);
+    border-radius: 16px;
+    padding: 35px 40px;
+    margin-bottom: 35px;
+    min-height: 220px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(11, 31, 58, 0.15);
+}
+
+.welcome-text {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-label {
+    color: #D4AF37;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.welcome-text h1 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.welcome-text h1 span {
+    color: #D4AF37;
+}
+
+.welcome-description {
+    color: #DCE3ED;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: #D4AF37;
+    color: #0B1F3A;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: #F3D77A;
+    transform: translateY(-2px);
+}
+
+.welcome-icon {
+    font-size: 95px;
+    margin-right: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-icon div {
+    font-size: 45px;
+    text-align: center;
+}
+
+/* =========================
+   RECENT STUDENTS
+========================= */
+
+.recent-students,
+.table-section {
     background: #FFFFFF;
     padding: 25px;
     border-radius: 12px;
     border: 1px solid #E4E9F0;
+    box-shadow: 0 3px 12px rgba(11, 31, 58, 0.04);
 }
 
 .section-header {
@@ -162,13 +300,20 @@ body {
     margin-bottom: 25px;
 }
 
+.section-header h2 {
+    color: #0B1F3A;
+    font-size: 21px;
+}
+
 .section-header p {
     color: #718096;
     margin-top: 8px;
+    font-size: 13px;
 }
 
 .view-btn,
 .add-btn {
+    display: inline-block;
     background: #D4AF37;
     color: #0B1F3A;
     padding: 11px 18px;
@@ -185,7 +330,12 @@ body {
     background: #B8952D;
 }
 
+/* =========================
+   TABLES
+========================= */
+
 .table-container {
+    width: 100%;
     overflow-x: auto;
 }
 
@@ -195,10 +345,12 @@ table {
     min-width: 550px;
 }
 
-th, td {
-    padding: 17px;
+th,
+td {
+    padding: 16px;
     text-align: left;
     border-bottom: 1px solid #E4E9F0;
+    font-size: 14px;
 }
 
 th {
@@ -207,7 +359,17 @@ th {
     font-size: 13px;
 }
 
-/* STUDENTS PAGE */
+td {
+    color: #475569;
+}
+
+tbody tr:hover {
+    background: #F8FAFC;
+}
+
+/* =========================
+   STUDENTS PAGE
+========================= */
 
 .student-tools {
     display: flex;
@@ -227,12 +389,17 @@ th {
 
 .student-tools input {
     flex: 1;
+    min-width: 0;
 }
 
 .student-tools input:focus,
 .student-tools select:focus {
     border-color: #D4AF37;
 }
+
+/* =========================
+   ACTION BUTTONS
+========================= */
 
 .action-btn {
     padding: 7px 11px;
@@ -252,9 +419,12 @@ th {
     color: #A52A2A;
 }
 
-/* STATUS */
+/* =========================
+   STATUS
+========================= */
 
 .status {
+    display: inline-block;
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
@@ -270,13 +440,15 @@ th {
     color: #94701A;
 }
 
-/* MODAL */
+/* =========================
+   MODAL
+========================= */
 
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(11,31,58,0.7);
+    background: rgba(11, 31, 58, 0.7);
     justify-content: center;
     align-items: center;
     padding: 15px;
@@ -305,7 +477,8 @@ th {
     font-size: 22px;
 }
 
-#closeModal {
+#closeModal,
+#closeCourseModal {
     background: none;
     border: none;
     font-size: 28px;
@@ -313,30 +486,39 @@ th {
     cursor: pointer;
 }
 
-#studentForm {
+/* STUDENT FORM */
+
+#studentForm,
+#courseForm {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-#studentForm label {
+#studentForm label,
+#courseForm label {
     color: #142D4E;
     font-weight: bold;
     font-size: 14px;
 }
 
 #studentForm input,
-#studentForm select {
+#studentForm select,
+#courseForm input,
+#courseForm select {
+    width: 100%;
     padding: 13px;
     border: 1px solid #DCE3ED;
     border-radius: 7px;
-    background: white;
+    background: #FFFFFF;
     outline: none;
     color: #0B1F3A;
 }
 
 #studentForm input:focus,
-#studentForm select:focus {
+#studentForm select:focus,
+#courseForm input:focus,
+#courseForm select:focus {
     border-color: #D4AF37;
 }
 
@@ -354,7 +536,8 @@ th {
     cursor: pointer;
 }
 
-#cancelBtn {
+#cancelBtn,
+#cancelCourseBtn {
     background: #E5EAF2;
     color: #0B1F3A;
 }
@@ -369,47 +552,165 @@ th {
     background: #B8952D;
 }
 
-/* RESPONSIVE */
+/* =========================
+   ATTENDANCE PAGE
+========================= */
 
-@media (max-width: 1000px) {
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.attendance-controls {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
 }
 
-@media (max-width: 650px) {
-    .sidebar {
-        width: 75px;
-        padding: 20px 8px;
-    }
+.attendance-controls div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
 
-    .logo {
-        font-size: 12px;
-        overflow-wrap: anywhere;
-    }
+.attendance-controls label {
+    color: #142D4E;
+    font-weight: bold;
+}
 
-    .menu-title,
-    .sidebar-bottom,
-    .sidebar nav a:not(.active) {
-        display: none;
-    }
+.attendance-controls input {
+    padding: 12px;
+    border: 1px solid #DCE3ED;
+    border-radius: 7px;
+    outline: none;
+}
 
-    .sidebar nav a {
-        font-size: 12px;
-        padding: 10px 4px;
-        overflow: hidden;
+.attendance-controls input:focus {
+    border-color: #D4AF37;
+}
+
+.attendance-status {
+    padding: 9px;
+    border: 1px solid #DCE3ED;
+    border-radius: 6px;
+    background: white;
+    color: #142D4E;
+    cursor: pointer;
+}
+
+.attendance-actions {
+    margin-top: 20px;
+}
+
+#attendanceMessage {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.stats-container .stat-card {
+    border-left: 4px solid #D4AF37;
+}
+
+.stats-container .stat-card h3 {
+    color: #142D4E;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stats-container .stat-card h2 {
+    color: #0B1F3A;
+    font-size: 28px;
+}
+
+.table-section .section-header {
+    margin-bottom: 20px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+    .stats,
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .main-content {
-        padding: 15px;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard {
+        flex-direction: column;
     }
 
-    .stats {
-        grid-template-columns: 1fr;
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .menu-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        gap: 15px;
+        align-items: flex-start;
     }
 
     .topbar h2 {
-        font-size: 22px;
+        font-size: 23px;
+    }
+
+    .stats,
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .welcome-banner {
+        padding: 25px 20px;
+        min-height: 190px;
+    }
+
+    .welcome-text h1 {
+        font-size: 27px;
+    }
+
+    .welcome-icon {
+        font-size: 55px;
+        margin-right: 0;
+    }
+
+    .welcome-icon div {
+        font-size: 30px;
     }
 
     .student-tools {
@@ -424,5 +725,29 @@ th {
 
     .modal-content {
         padding: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats,
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .admin {
+        gap: 7px;
+    }
+
+    .admin small {
+        font-size: 11px;
+    }
+
+    .recent-students,
+    .table-section {
+        padding: 17px;
     }
 }
