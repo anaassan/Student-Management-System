@@ -1,1 +1,25 @@
-/node_modules
+
+# Dependencies
+node_modules/
+
+# Generated Prisma Client
+src/generated/prisma/
+generated/prisma/
+
+# Environment variables
+.env
+.env.*
+
+# Keep example environment file
+!.env.example
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
